@@ -236,6 +236,16 @@ export const EVENTS = [
 		"key": "workflow_run.failed",
 		"label": "Workflow run failed or needs attention",
 		"category": "Workflows"
+	},
+	{
+		"key": "integration.disconnected",
+		"label": "Integration disconnected",
+		"category": "Integrations"
+	},
+	{
+		"key": "integration.sync_failed",
+		"label": "Integration sync failed",
+		"category": "Integrations"
 	}
 ];
 

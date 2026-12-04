@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0
+
+- Cord Trigger offers the integration events: an integration disconnected (`integration.disconnected`) and an integration that failed to sync (`integration.sync_failed`).
+
 ## 1.5.1
 
 - Code comments, test names and script messages are in English.
