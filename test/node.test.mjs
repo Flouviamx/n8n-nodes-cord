@@ -112,3 +112,34 @@ test('during a secret rotation one matching signature is enough', () => {
     assert.equal(signatureMatches(body, header, 'old'), true);
     assert.equal(signatureMatches(body, header, 'other'), false);
 });
+
+const opcionesDe = (description, resource, version) =>
+    description.properties.find((p) => p.name === 'operation' && p.displayOptions.show.resource?.[0] === resource && p.displayOptions.show['@version'][0] === version)?.options ?? [];
+
+test('version 2 adds invoices, products and workflows; version 1 keeps its three resources', () => {
+    const { description } = new Cord();
+    const recursos = (version) => description.properties.find((p) => p.name === 'resource' && p.displayOptions.show['@version'][0] === version).options.map((o) => o.value);
+    assert.deepEqual(recursos(1), ['client', 'quote', 'task']);
+    assert.deepEqual(recursos(2), ['client', 'invoice', 'product', 'quote', 'task', 'workflow']);
+    assert.deepEqual(opcionesDe(description, 'quote', 1).map((o) => o.value), ['create', 'get', 'paid', 'search', 'send']);
+    for (const value of ['draftLines', 'resend', 'approve', 'reject']) assert.ok(opcionesDe(description, 'quote', 2).some((o) => o.value === value), value);
+});
+
+test('generated operations send what the API v1 expects', () => {
+    const { description } = new Cord();
+    const factura = Object.fromEntries(opcionesDe(description, 'invoice', 2).map((o) => [o.value, o.routing]));
+    assert.deepEqual(factura.recordPayment.request, { method: 'POST', url: '=/facturas/{{$parameter.invoiceId}}', body: { action: 'payment' } });
+    assert.equal(factura.create.request.url, '/facturas');
+    assert.equal(factura.search.operations.pagination.type, 'generic', 'invoices page with a cursor');
+    assert.match(factura.search.operations.pagination.properties.request.qs.cursor, /next_cursor/);
+    const producto = Object.fromEntries(opcionesDe(description, 'product', 2).map((o) => [o.value, o.routing]));
+    assert.equal(producto.search.operations.pagination.type, 'offset');
+    const workflow = opcionesDe(description, 'workflow', 2).find((o) => o.value === 'run');
+    assert.equal(workflow.routing.request.url, '=/workflows/{{$parameter.workflowId}}/invoke');
+    const ids = description.properties.find((p) => p.name === 'ids' && p.displayOptions?.show?.resource?.[0] === 'workflow');
+    assert.match(ids.routing.send.value, /split/, 'the API expects the IDs as a list');
+    const items = description.properties.find((p) => p.name === 'items' && p.displayOptions?.show?.resource?.[0] === 'invoice');
+    assert.match(items.routing.send.value, /\$value\.item/);
+    const dueDate = description.properties.find((p) => p.name === 'invoiceCreateFields').options.find((o) => o.name === 'due_date');
+    assert.match(dueDate.routing.send.value, /slice\(0, 10\)/);
+});

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0
+
+- Cord node version 2 works with invoices: create a draft, get, search, issue, send and record a payment received outside Cord.
+- Products: create, update, get and search, by exact SKU or by name.
+- Quotes: draft the lines of a quote with AI from the text of an order, and resend, approve or reject a quote.
+- Workflows: run a published Cord workflow with the "You run it" trigger on quotes or invoices.
+- The new operations come from the Cord API v1 itself, so their fields and help match the API reference.
+
 ## 1.6.0
 
 - Cord Trigger offers the integration events: an integration disconnected (`integration.disconnected`) and an integration that failed to sync (`integration.sync_failed`).

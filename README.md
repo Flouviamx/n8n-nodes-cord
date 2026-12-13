@@ -19,8 +19,13 @@ The node uses a **Cord API** credential with a secret API key.
 - **Cord Trigger** starts a workflow when something happens in Cord: a quote is sent, opened, approved or paid, an invoice is paid, a client is created, and more. It registers its own webhook in Cord when the workflow is activated, removes it when it is deactivated, and verifies the `X-Cord-Signature-V1` signature on every delivery.
 - **Cord** works with Cord data:
   - Clients: create, update, get and search.
-  - Quotes: create, get, search, send and mark as paid.
+  - Quotes: create, get, search, send, resend, approve, reject and mark as paid, and draft the lines of a quote with AI from the text of an order.
+  - Invoices: create a draft, get, search, issue, send and record a payment.
+  - Products: create, update, get and search.
   - Tasks: create.
+  - Workflows: run a published workflow with the "You run it" trigger on quotes or invoices.
+
+Invoices, products, workflows and the new quote operations are in version 2 of the node.
 
 The **Cord** node can also be used as a tool by AI agents in n8n.
 
@@ -94,7 +99,7 @@ Works with n8n 1.x and 2.x. Built with the official `@n8n/node-cli` and eligible
 ```bash
 npm install
 npm run lint     # n8n's rules for community nodes, including n8n Cloud eligibility
-npm test         # builds, then checks the package, the event list and the signature
+npm test         # builds, then checks the package, the operations, the event list and the signature
 npm run dev      # runs n8n locally with this node
 ```
 

@@ -1,5 +1,4 @@
 import type {
-	IHttpRequestMethods,
 	INodeProperties,
 	INodePropertyOptions,
 	INodePropertyRouting,
@@ -7,6 +6,8 @@ import type {
 	INodeTypeDescription,
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
+import { operacionesGeneradas, propiedadesGeneradas, RECURSOS_GENERADOS } from './acciones';
+import { clientOperations, quoteOperations, taskOperations, type Operation } from './operaciones';
 
 export const API = 'https://cordhq.app/api/v1';
 
@@ -20,8 +21,6 @@ const paymentTerms: INodePropertyOptions[] = [
 	{ name: 'Net 90', value: 'net90' },
 	{ name: 'Upfront', value: 'contado' },
 ];
-
-type Operation = { name: string; value: string; action: string; method: IHttpRequestMethods; url: string; body?: Record<string, string>; list?: boolean };
 
 // Version 1 returns the response as is ({ data, meta }). Version 2 returns the object itself
 // and, in a search, one item per result, as the n8n node guidelines ask.
@@ -44,7 +43,11 @@ const operationProperty = (resource: string, operations: Operation[], version: n
 	noDataExpression: true,
 	default: 'create',
 	displayOptions: { show: { resource: [resource], '@version': [version] } },
-	options: operations.map((o) => ({ name: o.name, value: o.value, action: o.action, routing: routingFor(o, version) })),
+	// Version 2 also offers the operations generated from the Cord API.
+	options: [
+		...operations.map((o) => ({ name: o.name, value: o.value, action: o.action, routing: routingFor(o, version) })),
+		...(version === 2 ? operacionesGeneradas(resource) : []),
+	].sort((a, b) => a.name.localeCompare(b.name)),
 });
 
 const listFields = (resource: string): INodeProperties[] => [
@@ -68,23 +71,6 @@ const listFields = (resource: string): INodeProperties[] => [
 		routing: { send: { type: 'query', property: 'limit' } },
 	},
 ];
-
-const clientOperations: Operation[] = [
-	{ name: 'Create', value: 'create', action: 'Create a client', method: 'POST', url: '/clientes' },
-	{ name: 'Get', value: 'get', action: 'Get a client', method: 'GET', url: '=/clientes/{{$parameter.clientId}}' },
-	{ name: 'Search', value: 'search', action: 'Search clients', method: 'GET', url: '/clientes', list: true },
-	{ name: 'Update', value: 'update', action: 'Update a client', method: 'PATCH', url: '=/clientes/{{$parameter.clientId}}' },
-];
-
-const quoteOperations: Operation[] = [
-	{ name: 'Create', value: 'create', action: 'Create a quote', method: 'POST', url: '/cotizaciones' },
-	{ name: 'Get', value: 'get', action: 'Get a quote', method: 'GET', url: '=/cotizaciones/{{$parameter.quoteId}}' },
-	{ name: 'Mark as Paid', value: 'paid', action: 'Mark a quote as paid', method: 'POST', url: '=/cotizaciones/{{$parameter.quoteId}}', body: { action: 'mark_paid' } },
-	{ name: 'Search', value: 'search', action: 'Search quotes', method: 'GET', url: '/cotizaciones', list: true },
-	{ name: 'Send', value: 'send', action: 'Send a quote', method: 'POST', url: '=/cotizaciones/{{$parameter.quoteId}}', body: { action: 'send' } },
-];
-
-const taskOperations: Operation[] = [{ name: 'Create', value: 'create', action: 'Create a task', method: 'POST', url: '/tareas' }];
 
 const quoteStatuses: INodePropertyOptions[] = [
 	{ name: 'Approved', value: 'approved' },
@@ -172,11 +158,26 @@ export const properties: INodeProperties[] = [
 		type: 'options',
 		noDataExpression: true,
 		default: 'quote',
+		displayOptions: { show: { '@version': [1] } },
 		options: [
 			{ name: 'Client', value: 'client' },
 			{ name: 'Quote', value: 'quote' },
 			{ name: 'Task', value: 'task' },
 		],
+	},
+	{
+		displayName: 'Resource',
+		name: 'resource',
+		type: 'options',
+		noDataExpression: true,
+		default: 'quote',
+		displayOptions: { show: { '@version': [2] } },
+		options: [
+			{ name: 'Client', value: 'client' },
+			{ name: 'Quote', value: 'quote' },
+			{ name: 'Task', value: 'task' },
+			...RECURSOS_GENERADOS,
+		].sort((a, b) => a.name.localeCompare(b.name)),
 	},
 
 	operationProperty('client', clientOperations, 1),
@@ -373,6 +374,8 @@ export const properties: INodeProperties[] = [
 			},
 		],
 	},
+
+	...propiedadesGeneradas(),
 ];
 
 export class Cord implements INodeType {
@@ -384,7 +387,7 @@ export class Cord implements INodeType {
 		version: [1, 2],
 		defaultVersion: 2,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Create and manage clients, quotes and tasks in Cord',
+		description: 'Create and manage clients, quotes, invoices, products and tasks in Cord, and run its workflows',
 		defaults: { name: 'Cord' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
