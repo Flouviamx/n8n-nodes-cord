@@ -228,6 +228,11 @@ export const EVENTS = [
 		"category": "Payments"
 	},
 	{
+		"key": "sale.created",
+		"label": "Sale recorded in Cord POS",
+		"category": "Payments"
+	},
+	{
 		"key": "workflow_run.succeeded",
 		"label": "Workflow run completed",
 		"category": "Workflows"

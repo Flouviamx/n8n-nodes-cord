@@ -20,6 +20,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/cotizaciones/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Quote ID",
@@ -28,6 +29,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"fijo": {
 			"action": "resend"
 		},
+		"cabeceras": null,
 		"campos": [],
 		"luego": "/cotizaciones/{id}",
 		"salida": null,
@@ -59,6 +61,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/cotizaciones/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Quote ID",
@@ -67,6 +70,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"fijo": {
 			"action": "approve"
 		},
+		"cabeceras": null,
 		"campos": [],
 		"luego": "/cotizaciones/{id}",
 		"salida": null,
@@ -98,6 +102,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/cotizaciones/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Quote ID",
@@ -106,6 +111,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"fijo": {
 			"action": "reject"
 		},
+		"cabeceras": null,
 		"campos": [],
 		"luego": "/cotizaciones/{id}",
 		"salida": null,
@@ -137,8 +143,10 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/cotizaciones/ia",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": null,
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "texto",
@@ -223,8 +231,10 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/facturas",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": null,
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "cliente_id",
@@ -438,8 +448,10 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "GET",
 		"ruta": "/facturas",
 		"paginacion": "cursor",
+		"unico": false,
 		"idEnRuta": null,
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "q",
@@ -624,12 +636,14 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "GET",
 		"ruta": "/facturas/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Invoice ID",
 			"ref": "invoice"
 		},
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [],
 		"luego": null,
 		"salida": [
@@ -769,6 +783,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/facturas/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Invoice ID",
@@ -777,6 +792,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"fijo": {
 			"action": "finalize"
 		},
+		"cabeceras": null,
 		"campos": [],
 		"luego": "/facturas/{id}",
 		"salida": [
@@ -916,6 +932,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/facturas/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Invoice ID",
@@ -924,6 +941,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"fijo": {
 			"action": "send"
 		},
+		"cabeceras": null,
 		"campos": [],
 		"luego": "/facturas/{id}",
 		"salida": [
@@ -1063,6 +1081,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/facturas/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Invoice ID",
@@ -1071,6 +1090,7 @@ export const ACCIONES: AccionGenerada[] = [
 		"fijo": {
 			"action": "payment"
 		},
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "monto",
@@ -1091,7 +1111,7 @@ export const ACCIONES: AccionGenerada[] = [
 				"etiqueta": "Payment method",
 				"tipo": "opciones",
 				"requerido": false,
-				"ayuda": "payment: transferencia, efectivo, cheque, tarjeta or otro; empty means transferencia, and any other text is saved as otro.",
+				"ayuda": "payment: transferencia, efectivo, cheque, tarjeta_debito, tarjeta_credito, tarjeta or otra; empty means transferencia, and any other text is saved as otro. In Mexico, otra requires forma_pago.",
 				"opciones": [
 					"transferencia",
 					"efectivo",
@@ -1253,8 +1273,10 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/productos",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": null,
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "nombre",
@@ -1306,11 +1328,32 @@ export const ACCIONES: AccionGenerada[] = [
 				"ayuda": "Free-text catalog category, such as Web design or Spare parts; saved without extra spaces and up to 60 characters. null or empty removes it."
 			},
 			{
+				"clave": "codigo_barras",
+				"etiqueta": "Barcode",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "Barcode, up to 64 characters without spaces; null removes it. It belongs to one product only, and a 12-digit UPC and its 13-digit EAN are the same."
+			},
+			{
+				"clave": "punto_reorden",
+				"etiqueta": "Reorder point",
+				"tipo": "numero",
+				"requerido": false,
+				"ayuda": "At this number, Cord leaves a task to restock; null removes the alert. With locations, the main one’s."
+			},
+			{
 				"clave": "activo",
 				"etiqueta": "Active",
 				"tipo": "booleano",
 				"requerido": false,
 				"ayuda": "Whether the product appears in the quote editor search. An inactive product is kept, not deleted."
+			},
+			{
+				"clave": "existencias",
+				"etiqueta": "Starting stock",
+				"tipo": "numero",
+				"requerido": false,
+				"ayuda": "The stock it starts tracking with; without it (or null), stock is not tracked."
 			}
 		],
 		"luego": "/productos/{id}",
@@ -1366,9 +1409,29 @@ export const ACCIONES: AccionGenerada[] = [
 				"tipo": "text"
 			},
 			{
+				"clave": "codigoBarras",
+				"etiqueta": "Barcode",
+				"tipo": "text"
+			},
+			{
 				"clave": "existencias",
 				"etiqueta": "Stock",
 				"tipo": "number"
+			},
+			{
+				"clave": "puntoReorden",
+				"etiqueta": "Reorder point",
+				"tipo": "number"
+			},
+			{
+				"clave": "grupoId",
+				"etiqueta": "Product with variants ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "variante",
+				"etiqueta": "Variant",
+				"tipo": "array"
 			}
 		],
 		"muestra": {
@@ -1382,7 +1445,11 @@ export const ACCIONES: AccionGenerada[] = [
 			"moneda": "MXN",
 			"activo": true,
 			"categoria": "Services",
-			"existencias": null
+			"codigoBarras": null,
+			"existencias": null,
+			"puntoReorden": null,
+			"grupoId": null,
+			"variante": null
 		}
 	},
 	{
@@ -1403,12 +1470,14 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "PATCH",
 		"ruta": "/productos/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Product ID",
 			"ref": "product"
 		},
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "nombre",
@@ -1460,6 +1529,20 @@ export const ACCIONES: AccionGenerada[] = [
 				"ayuda": "Free-text catalog category, such as Web design or Spare parts; saved without extra spaces and up to 60 characters. null or empty removes it."
 			},
 			{
+				"clave": "codigo_barras",
+				"etiqueta": "Barcode",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "Barcode, up to 64 characters without spaces; null removes it. It belongs to one product only, and a 12-digit UPC and its 13-digit EAN are the same."
+			},
+			{
+				"clave": "punto_reorden",
+				"etiqueta": "Reorder point",
+				"tipo": "numero",
+				"requerido": false,
+				"ayuda": "At this number, Cord leaves a task to restock; null removes the alert. With locations, the main one’s."
+			},
+			{
 				"clave": "activo",
 				"etiqueta": "Active",
 				"tipo": "booleano",
@@ -1520,9 +1603,29 @@ export const ACCIONES: AccionGenerada[] = [
 				"tipo": "text"
 			},
 			{
+				"clave": "codigoBarras",
+				"etiqueta": "Barcode",
+				"tipo": "text"
+			},
+			{
 				"clave": "existencias",
 				"etiqueta": "Stock",
 				"tipo": "number"
+			},
+			{
+				"clave": "puntoReorden",
+				"etiqueta": "Reorder point",
+				"tipo": "number"
+			},
+			{
+				"clave": "grupoId",
+				"etiqueta": "Product with variants ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "variante",
+				"etiqueta": "Variant",
+				"tipo": "array"
 			}
 		],
 		"muestra": {
@@ -1536,7 +1639,11 @@ export const ACCIONES: AccionGenerada[] = [
 			"moneda": "MXN",
 			"activo": true,
 			"categoria": "Services",
-			"existencias": null
+			"codigoBarras": null,
+			"existencias": null,
+			"puntoReorden": null,
+			"grupoId": null,
+			"variante": null
 		}
 	},
 	{
@@ -1553,12 +1660,14 @@ export const ACCIONES: AccionGenerada[] = [
 		"etiqueta": "Find Product",
 		"etiquetaMake": "Search Products",
 		"accionN8n": "Search products",
-		"descripcion": "Finds products by exact SKU, or by name, SKU or description.",
+		"descripcion": "Finds products by exact SKU or barcode, by name, SKU or description, or only the ones to restock.",
 		"metodo": "GET",
 		"ruta": "/productos",
 		"paginacion": "offset",
+		"unico": false,
 		"idEnRuta": null,
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "sku",
@@ -1568,11 +1677,33 @@ export const ACCIONES: AccionGenerada[] = [
 				"ayuda": "Exact SKU, not case sensitive."
 			},
 			{
+				"clave": "codigo_barras",
+				"etiqueta": "Barcode",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "The product with that barcode. A 12-digit UPC and its 13-digit EAN find the same one."
+			},
+			{
 				"clave": "q",
 				"etiqueta": "Name, SKU or description",
 				"tipo": "texto",
 				"requerido": false,
 				"ayuda": "Searches the name, SKU and description, not case sensitive."
+			},
+			{
+				"clave": "existencias",
+				"etiqueta": "Stock status",
+				"tipo": "opciones",
+				"requerido": false,
+				"ayuda": "agotado (at zero or below) or por_resurtir (out of stock or at its reorder point, in any location).",
+				"opciones": [
+					"agotado",
+					"por_resurtir"
+				],
+				"etiquetas": {
+					"agotado": "Out of stock",
+					"por_resurtir": "Needs restocking"
+				}
 			}
 		],
 		"luego": null,
@@ -1628,9 +1759,29 @@ export const ACCIONES: AccionGenerada[] = [
 				"tipo": "text"
 			},
 			{
+				"clave": "codigoBarras",
+				"etiqueta": "Barcode",
+				"tipo": "text"
+			},
+			{
 				"clave": "existencias",
 				"etiqueta": "Stock",
 				"tipo": "number"
+			},
+			{
+				"clave": "puntoReorden",
+				"etiqueta": "Reorder point",
+				"tipo": "number"
+			},
+			{
+				"clave": "grupoId",
+				"etiqueta": "Product with variants ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "variante",
+				"etiqueta": "Variant",
+				"tipo": "array"
 			}
 		],
 		"muestra": {
@@ -1644,7 +1795,11 @@ export const ACCIONES: AccionGenerada[] = [
 			"moneda": "MXN",
 			"activo": true,
 			"categoria": "Services",
-			"existencias": null
+			"codigoBarras": null,
+			"existencias": null,
+			"puntoReorden": null,
+			"grupoId": null,
+			"variante": null
 		}
 	},
 	{
@@ -1665,12 +1820,14 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "GET",
 		"ruta": "/productos/{id}",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Product ID",
 			"ref": "product"
 		},
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [],
 		"luego": null,
 		"salida": [
@@ -1725,9 +1882,29 @@ export const ACCIONES: AccionGenerada[] = [
 				"tipo": "text"
 			},
 			{
+				"clave": "codigoBarras",
+				"etiqueta": "Barcode",
+				"tipo": "text"
+			},
+			{
 				"clave": "existencias",
 				"etiqueta": "Stock",
 				"tipo": "number"
+			},
+			{
+				"clave": "puntoReorden",
+				"etiqueta": "Reorder point",
+				"tipo": "number"
+			},
+			{
+				"clave": "grupoId",
+				"etiqueta": "Product with variants ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "variante",
+				"etiqueta": "Variant",
+				"tipo": "array"
 			}
 		],
 		"muestra": {
@@ -1741,7 +1918,1169 @@ export const ACCIONES: AccionGenerada[] = [
 			"moneda": "MXN",
 			"activo": true,
 			"categoria": "Services",
-			"existencias": null
+			"codigoBarras": null,
+			"existencias": null,
+			"puntoReorden": null,
+			"grupoId": null,
+			"variante": null
+		}
+	},
+	{
+		"id": "POST /productos/{id}/existencias",
+		"recurso": "product",
+		"nombre": "Product",
+		"tipo": "action",
+		"zapier": "adjust_stock",
+		"make": "adjustStock",
+		"n8n": {
+			"recurso": "product",
+			"operacion": "adjustStock"
+		},
+		"etiqueta": "Adjust Stock",
+		"etiquetaMake": "Adjust Stock",
+		"accionN8n": "Adjust the stock of a product",
+		"descripcion": "Records stock received, shrinkage, a count or a transfer between locations for a product that tracks stock. If it comes from a connected store, the store changes too.",
+		"metodo": "POST",
+		"ruta": "/productos/{id}/existencias",
+		"paginacion": null,
+		"unico": false,
+		"idEnRuta": {
+			"clave": "id",
+			"etiqueta": "Product ID",
+			"ref": "product"
+		},
+		"fijo": null,
+		"cabeceras": {
+			"Idempotency-Key": "idempotency_key"
+		},
+		"campos": [
+			{
+				"clave": "tipo",
+				"etiqueta": "Type",
+				"tipo": "opciones",
+				"requerido": true,
+				"ayuda": "entrada adds, merma subtracts, conteo sets the stock to cantidad and traspaso moves it from one location to another.",
+				"opciones": [
+					"entrada",
+					"merma",
+					"conteo",
+					"traspaso"
+				],
+				"etiquetas": {
+					"entrada": "Received",
+					"merma": "Shrinkage",
+					"conteo": "Count",
+					"traspaso": "Transfer"
+				}
+			},
+			{
+				"clave": "cantidad",
+				"etiqueta": "Quantity",
+				"tipo": "numero",
+				"requerido": true,
+				"ayuda": "Always positive: how much comes in, goes out or moves. For a conteo, what was counted, from 0."
+			},
+			{
+				"clave": "motivo",
+				"etiqueta": "Reason",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "Why, up to 300 characters: it stays in the product’s history."
+			},
+			{
+				"clave": "sucursal_id",
+				"etiqueta": "Location",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "The location of the adjustment (in a traspaso, the source); without it, the main one.",
+				"ref": "location"
+			},
+			{
+				"clave": "destino_id",
+				"etiqueta": "Destination location",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "Only in a traspaso: the location that receives; without it, the main one.",
+				"ref": "location"
+			},
+			{
+				"clave": "idempotency_key",
+				"etiqueta": "Unique key",
+				"tipo": "texto",
+				"requerido": true,
+				"ayuda": "Map an ID that is unique to this record in the other system, such as its order or ticket ID. A step that runs again with the same key returns what was already recorded instead of recording it twice."
+			}
+		],
+		"luego": null,
+		"salida": [
+			{
+				"clave": "producto_id",
+				"etiqueta": "Product ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "unidad",
+				"etiqueta": "Unit",
+				"tipo": "text"
+			},
+			{
+				"clave": "existencias",
+				"etiqueta": "Stock",
+				"tipo": "number"
+			},
+			{
+				"clave": "punto_reorden",
+				"etiqueta": "Reorder point",
+				"tipo": "number"
+			},
+			{
+				"clave": "estado",
+				"etiqueta": "Stock status",
+				"tipo": "text"
+			},
+			{
+				"clave": "de_tienda",
+				"etiqueta": "From a connected store",
+				"tipo": "boolean"
+			},
+			{
+				"clave": "ajustable",
+				"etiqueta": "Can be adjusted",
+				"tipo": "boolean"
+			},
+			{
+				"clave": "sucursales",
+				"etiqueta": "Locations",
+				"tipo": "array",
+				"hijos": [
+					{
+						"clave": "sucursal_id",
+						"etiqueta": "Location ID",
+						"tipo": "text"
+					},
+					{
+						"clave": "nombre",
+						"etiqueta": "Name",
+						"tipo": "text"
+					},
+					{
+						"clave": "principal",
+						"etiqueta": "Main",
+						"tipo": "boolean"
+					},
+					{
+						"clave": "existencias",
+						"etiqueta": "Stock",
+						"tipo": "number"
+					},
+					{
+						"clave": "punto_reorden",
+						"etiqueta": "Reorder point",
+						"tipo": "number"
+					},
+					{
+						"clave": "estado",
+						"etiqueta": "Stock status",
+						"tipo": "text"
+					}
+				]
+			}
+		],
+		"muestra": {
+			"producto_id": "2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a6b",
+			"unidad": "pieza",
+			"existencias": 42,
+			"punto_reorden": 10,
+			"estado": "hay",
+			"de_tienda": false,
+			"ajustable": true,
+			"sucursales": [
+				{
+					"sucursal_id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+					"nombre": "Main store",
+					"principal": true,
+					"existencias": 30,
+					"punto_reorden": 10,
+					"estado": "hay"
+				},
+				{
+					"sucursal_id": "8b9c0d1e-2f3a-4b4c-9d5e-6f7a8b9c0d1e",
+					"nombre": "Downtown",
+					"principal": false,
+					"existencias": 12,
+					"punto_reorden": 5,
+					"estado": "hay"
+				}
+			]
+		}
+	},
+	{
+		"id": "GET /productos/{id}/existencias",
+		"recurso": "product",
+		"nombre": "Product",
+		"tipo": "get",
+		"zapier": null,
+		"make": "getProductStock",
+		"n8n": {
+			"recurso": "product",
+			"operacion": "getStock"
+		},
+		"etiqueta": "Get Product Stock",
+		"etiquetaMake": "Get the Stock of a Product",
+		"accionN8n": "Get the stock of a product",
+		"descripcion": "Returns the stock of a product, in total and in each location.",
+		"metodo": "GET",
+		"ruta": "/productos/{id}/existencias",
+		"paginacion": null,
+		"unico": false,
+		"idEnRuta": {
+			"clave": "id",
+			"etiqueta": "Product ID",
+			"ref": "product"
+		},
+		"fijo": null,
+		"cabeceras": null,
+		"campos": [],
+		"luego": null,
+		"salida": [
+			{
+				"clave": "producto_id",
+				"etiqueta": "Product ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "unidad",
+				"etiqueta": "Unit",
+				"tipo": "text"
+			},
+			{
+				"clave": "existencias",
+				"etiqueta": "Stock",
+				"tipo": "number"
+			},
+			{
+				"clave": "punto_reorden",
+				"etiqueta": "Reorder point",
+				"tipo": "number"
+			},
+			{
+				"clave": "estado",
+				"etiqueta": "Stock status",
+				"tipo": "text"
+			},
+			{
+				"clave": "de_tienda",
+				"etiqueta": "From a connected store",
+				"tipo": "boolean"
+			},
+			{
+				"clave": "ajustable",
+				"etiqueta": "Can be adjusted",
+				"tipo": "boolean"
+			},
+			{
+				"clave": "sucursales",
+				"etiqueta": "Locations",
+				"tipo": "array",
+				"hijos": [
+					{
+						"clave": "sucursal_id",
+						"etiqueta": "Location ID",
+						"tipo": "text"
+					},
+					{
+						"clave": "nombre",
+						"etiqueta": "Name",
+						"tipo": "text"
+					},
+					{
+						"clave": "principal",
+						"etiqueta": "Main",
+						"tipo": "boolean"
+					},
+					{
+						"clave": "existencias",
+						"etiqueta": "Stock",
+						"tipo": "number"
+					},
+					{
+						"clave": "punto_reorden",
+						"etiqueta": "Reorder point",
+						"tipo": "number"
+					},
+					{
+						"clave": "estado",
+						"etiqueta": "Stock status",
+						"tipo": "text"
+					}
+				]
+			}
+		],
+		"muestra": {
+			"producto_id": "2e3f4a5b-6c7d-4e8f-9a0b-1c2d3e4f5a6b",
+			"unidad": "pieza",
+			"existencias": 42,
+			"punto_reorden": 10,
+			"estado": "hay",
+			"de_tienda": false,
+			"ajustable": true,
+			"sucursales": [
+				{
+					"sucursal_id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+					"nombre": "Main store",
+					"principal": true,
+					"existencias": 30,
+					"punto_reorden": 10,
+					"estado": "hay"
+				},
+				{
+					"sucursal_id": "8b9c0d1e-2f3a-4b4c-9d5e-6f7a8b9c0d1e",
+					"nombre": "Downtown",
+					"principal": false,
+					"existencias": 12,
+					"punto_reorden": 5,
+					"estado": "hay"
+				}
+			]
+		}
+	},
+	{
+		"id": "GET /sucursales",
+		"recurso": "location",
+		"nombre": "Location",
+		"tipo": "get",
+		"zapier": null,
+		"make": null,
+		"n8n": {
+			"recurso": "location",
+			"operacion": "getMany"
+		},
+		"etiqueta": "Get Locations",
+		"etiquetaMake": "Get Locations",
+		"accionN8n": "Get many locations",
+		"descripcion": "Returns the active locations of your business, the main one first.",
+		"metodo": "GET",
+		"ruta": "/sucursales",
+		"paginacion": null,
+		"unico": false,
+		"idEnRuta": null,
+		"fijo": null,
+		"cabeceras": null,
+		"campos": [],
+		"luego": null,
+		"salida": [
+			{
+				"clave": "id",
+				"etiqueta": "Location ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "nombre",
+				"etiqueta": "Name",
+				"tipo": "text"
+			},
+			{
+				"clave": "direccion",
+				"etiqueta": "Address",
+				"tipo": "text"
+			},
+			{
+				"clave": "principal",
+				"etiqueta": "Main",
+				"tipo": "boolean"
+			}
+		],
+		"muestra": {
+			"id": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+			"nombre": "Main store",
+			"direccion": "Av. Juárez 12",
+			"principal": true
+		}
+	},
+	{
+		"id": "POST /ventas",
+		"recurso": "sale",
+		"nombre": "Sale",
+		"tipo": "create",
+		"zapier": "record_sale",
+		"make": "recordSale",
+		"n8n": {
+			"recurso": "sale",
+			"operacion": "record"
+		},
+		"etiqueta": "Record Sale",
+		"etiquetaMake": "Record a Sale",
+		"accionN8n": "Record a sale",
+		"descripcion": "Records a Cord POS sale that was already paid at the counter, in cash, by card, bank transfer, check or another method your business accepts.",
+		"metodo": "POST",
+		"ruta": "/ventas",
+		"paginacion": null,
+		"unico": false,
+		"idEnRuta": null,
+		"fijo": null,
+		"cabeceras": {
+			"Idempotency-Key": "idempotency_key"
+		},
+		"campos": [
+			{
+				"clave": "items",
+				"etiqueta": "Items",
+				"tipo": "lista",
+				"requerido": true,
+				"ayuda": "From 1 to 100 line items.",
+				"hijos": [
+					{
+						"clave": "producto_id",
+						"etiqueta": "Product ID",
+						"tipo": "texto",
+						"requerido": false,
+						"ayuda": "Catalog product (the id from /productos). It sets its name, taxes and unit and, if the business does not allow price changes, its price."
+					},
+					{
+						"clave": "descripcion",
+						"etiqueta": "Description",
+						"tipo": "texto",
+						"requerido": false,
+						"ayuda": "Name of the line item; required without producto_id. With producto_id, if omitted the product name is used."
+					},
+					{
+						"clave": "cantidad",
+						"etiqueta": "Quantity",
+						"tipo": "numero",
+						"requerido": true,
+						"ayuda": "Greater than 0, up to 1,000,000."
+					},
+					{
+						"clave": "precio_unitario",
+						"etiqueta": "Unit price",
+						"tipo": "numero",
+						"requerido": false,
+						"ayuda": "Unit price in the currency of the business, with or without tax according to the account’s iva_incluido. With producto_id, if omitted the catalog price is used; without producto_id it is required."
+					}
+				]
+			},
+			{
+				"clave": "metodo",
+				"etiqueta": "Payment method",
+				"tipo": "opciones",
+				"requerido": true,
+				"ayuda": "How it was paid: efectivo (cash), tarjeta (card), transferencia (bank transfer), cheque or otro (other). It must be one the business accepts in Settings › Invoicing › Cord POS.",
+				"opciones": [
+					"efectivo",
+					"tarjeta",
+					"transferencia",
+					"cheque",
+					"otro"
+				],
+				"etiquetas": {
+					"efectivo": "Cash",
+					"tarjeta": "Card",
+					"transferencia": "Bank transfer",
+					"cheque": "Check",
+					"otro": "Other"
+				}
+			},
+			{
+				"clave": "tarjeta",
+				"etiqueta": "Card type",
+				"tipo": "opciones",
+				"requerido": false,
+				"ayuda": "Only with metodo tarjeta: credito (credit) or debito (debit). In Mexico the global invoice declares the payment form with it.",
+				"opciones": [
+					"credito",
+					"debito"
+				],
+				"etiquetas": {
+					"credito": "Credit",
+					"debito": "Debit"
+				}
+			},
+			{
+				"clave": "cliente_id",
+				"etiqueta": "Client",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "Client of the sale (the id from /clientes); without it, it is a sale to the general public. Required if the business asks for a client on every sale.",
+				"ref": "client"
+			},
+			{
+				"clave": "recibido",
+				"etiqueta": "Cash received",
+				"tipo": "numero",
+				"requerido": false,
+				"ayuda": "Only with metodo efectivo: the cash received, to work out the change. It cannot be less than the total (in Canada, the total rounded to 5 cents); if the business does not track change, it is ignored."
+			},
+			{
+				"clave": "sucursal_id",
+				"etiqueta": "Location",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "The location of the sale (the id from /sucursales): the stock is deducted from it. Without it, the main one.",
+				"ref": "location"
+			},
+			{
+				"clave": "notas",
+				"etiqueta": "Notes",
+				"tipo": "texto",
+				"requerido": false,
+				"ayuda": "Note of the sale, up to 500 characters."
+			},
+			{
+				"clave": "idempotency_key",
+				"etiqueta": "Unique key",
+				"tipo": "texto",
+				"requerido": true,
+				"ayuda": "Map an ID that is unique to this record in the other system, such as its order or ticket ID. A step that runs again with the same key returns what was already recorded instead of recording it twice."
+			}
+		],
+		"luego": null,
+		"salida": [
+			{
+				"clave": "id",
+				"etiqueta": "Sale ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "folio",
+				"etiqueta": "Sale number",
+				"tipo": "text"
+			},
+			{
+				"clave": "status",
+				"etiqueta": "Status",
+				"tipo": "text"
+			},
+			{
+				"clave": "pagada_at",
+				"etiqueta": "Paid at",
+				"tipo": "date"
+			},
+			{
+				"clave": "cliente",
+				"etiqueta": "Client name",
+				"tipo": "text"
+			},
+			{
+				"clave": "cliente_id",
+				"etiqueta": "Client ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "metodo",
+				"etiqueta": "Payment method",
+				"tipo": "text"
+			},
+			{
+				"clave": "tarjeta",
+				"etiqueta": "Card type",
+				"tipo": "text"
+			},
+			{
+				"clave": "moneda",
+				"etiqueta": "Currency",
+				"tipo": "text"
+			},
+			{
+				"clave": "subtotal",
+				"etiqueta": "Subtotal",
+				"tipo": "number"
+			},
+			{
+				"clave": "impuestos",
+				"etiqueta": "Taxes",
+				"tipo": "number"
+			},
+			{
+				"clave": "descuento",
+				"etiqueta": "Discount",
+				"tipo": "number"
+			},
+			{
+				"clave": "total",
+				"etiqueta": "Total",
+				"tipo": "number"
+			},
+			{
+				"clave": "devuelto",
+				"etiqueta": "Refunded",
+				"tipo": "number"
+			},
+			{
+				"clave": "recibido",
+				"etiqueta": "Cash received",
+				"tipo": "number"
+			},
+			{
+				"clave": "cambio",
+				"etiqueta": "Change",
+				"tipo": "number"
+			},
+			{
+				"clave": "redondeo",
+				"etiqueta": "Cash rounding",
+				"tipo": "number"
+			},
+			{
+				"clave": "estado_fiscal",
+				"etiqueta": "Tax status",
+				"tipo": "text"
+			},
+			{
+				"clave": "vendedor",
+				"etiqueta": "Recorded by",
+				"tipo": "text"
+			},
+			{
+				"clave": "notas",
+				"etiqueta": "Notes",
+				"tipo": "text"
+			},
+			{
+				"clave": "language",
+				"etiqueta": "Receipt language",
+				"tipo": "text"
+			},
+			{
+				"clave": "sucursal_id",
+				"etiqueta": "Location ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "items",
+				"etiqueta": "Items",
+				"tipo": "array",
+				"hijos": [
+					{
+						"clave": "descripcion",
+						"etiqueta": "Description",
+						"tipo": "text"
+					},
+					{
+						"clave": "variante",
+						"etiqueta": "Variant",
+						"tipo": "text"
+					},
+					{
+						"clave": "cantidad",
+						"etiqueta": "Quantity",
+						"tipo": "number"
+					},
+					{
+						"clave": "unidad",
+						"etiqueta": "Unit",
+						"tipo": "text"
+					},
+					{
+						"clave": "precio_unitario",
+						"etiqueta": "Unit price",
+						"tipo": "number"
+					},
+					{
+						"clave": "tax_rate",
+						"etiqueta": "Tax rate",
+						"tipo": "number"
+					}
+				]
+			},
+			{
+				"clave": "factura_error",
+				"etiqueta": "Invoice error",
+				"tipo": "text"
+			}
+		],
+		"muestra": {
+			"id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+			"folio": "NV-0412",
+			"status": "paid",
+			"pagada_at": "2026-09-14T18:30:00.000Z",
+			"cliente": null,
+			"cliente_id": null,
+			"metodo": "efectivo",
+			"tarjeta": null,
+			"moneda": "MXN",
+			"subtotal": 1043.1,
+			"impuestos": 166.9,
+			"descuento": 0,
+			"total": 1210,
+			"devuelto": 0,
+			"recibido": 1500,
+			"cambio": 290,
+			"redondeo": 0,
+			"estado_fiscal": "para_global",
+			"vendedor": "Pepper Potts",
+			"notas": null,
+			"language": "es",
+			"sucursal_id": null,
+			"items": [
+				{
+					"descripcion": "Implementation",
+					"variante": null,
+					"cantidad": 1,
+					"unidad": "service",
+					"precio_unitario": 1210,
+					"tax_rate": 0.16
+				}
+			],
+			"factura_error": null
+		}
+	},
+	{
+		"id": "GET /ventas",
+		"recurso": "sale",
+		"nombre": "Sale",
+		"tipo": "search",
+		"zapier": "find_sales",
+		"make": "searchSales",
+		"n8n": {
+			"recurso": "sale",
+			"operacion": "search"
+		},
+		"etiqueta": "Find Sales",
+		"etiquetaMake": "Search Sales",
+		"accionN8n": "Search sales",
+		"descripcion": "Returns the Cord POS sales of a period with their close-out: total sold, number of sales, cash and each payment method.",
+		"metodo": "GET",
+		"ruta": "/ventas",
+		"paginacion": null,
+		"unico": true,
+		"idEnRuta": null,
+		"fijo": null,
+		"cabeceras": null,
+		"campos": [
+			{
+				"clave": "periodo",
+				"etiqueta": "Period",
+				"tipo": "opciones",
+				"requerido": false,
+				"ayuda": "hoy (today, the default), ayer (yesterday), semana (the last 7 days) or mes (the current month), in days of the business time zone.",
+				"opciones": [
+					"hoy",
+					"ayer",
+					"semana",
+					"mes"
+				],
+				"etiquetas": {
+					"hoy": "Today",
+					"ayer": "Yesterday",
+					"semana": "Last 7 days",
+					"mes": "This month"
+				}
+			},
+			{
+				"clave": "metodo",
+				"etiqueta": "Payment method",
+				"tipo": "opciones",
+				"requerido": false,
+				"ayuda": "Only the sales with that method; the close-out still counts all of them.",
+				"opciones": [
+					"efectivo",
+					"tarjeta",
+					"transferencia",
+					"cheque",
+					"otro"
+				],
+				"etiquetas": {
+					"efectivo": "Cash",
+					"tarjeta": "Card",
+					"transferencia": "Bank transfer",
+					"cheque": "Check",
+					"otro": "Other"
+				}
+			}
+		],
+		"luego": null,
+		"salida": [
+			{
+				"clave": "periodo",
+				"etiqueta": "Period",
+				"tipo": "text"
+			},
+			{
+				"clave": "desde",
+				"etiqueta": "From",
+				"tipo": "date"
+			},
+			{
+				"clave": "hasta",
+				"etiqueta": "Until",
+				"tipo": "date"
+			},
+			{
+				"clave": "zona_horaria",
+				"etiqueta": "Time zone",
+				"tipo": "text"
+			},
+			{
+				"clave": "moneda",
+				"etiqueta": "Currency",
+				"tipo": "text"
+			},
+			{
+				"clave": "corte",
+				"etiqueta": "Close-out",
+				"tipo": "collection",
+				"hijos": [
+					{
+						"clave": "total",
+						"etiqueta": "Total sold",
+						"tipo": "number"
+					},
+					{
+						"clave": "ventas",
+						"etiqueta": "Number of sales",
+						"tipo": "number"
+					},
+					{
+						"clave": "devuelto",
+						"etiqueta": "Refunded",
+						"tipo": "number"
+					},
+					{
+						"clave": "devoluciones",
+						"etiqueta": "Number of refunds",
+						"tipo": "number"
+					},
+					{
+						"clave": "neto",
+						"etiqueta": "Net sales",
+						"tipo": "number"
+					},
+					{
+						"clave": "efectivo",
+						"etiqueta": "Cash",
+						"tipo": "number"
+					},
+					{
+						"clave": "redondeo",
+						"etiqueta": "Cash rounding",
+						"tipo": "number"
+					},
+					{
+						"clave": "por_metodo",
+						"etiqueta": "By payment method",
+						"tipo": "array"
+					}
+				]
+			},
+			{
+				"clave": "para_factura_global",
+				"etiqueta": "Sales for the global invoice",
+				"tipo": "number"
+			},
+			{
+				"clave": "ventas",
+				"etiqueta": "Sales",
+				"tipo": "array",
+				"hijos": [
+					{
+						"clave": "id",
+						"etiqueta": "Sale ID",
+						"tipo": "text"
+					},
+					{
+						"clave": "folio",
+						"etiqueta": "Sale number",
+						"tipo": "text"
+					},
+					{
+						"clave": "status",
+						"etiqueta": "Status",
+						"tipo": "text"
+					},
+					{
+						"clave": "pagada_at",
+						"etiqueta": "Paid at",
+						"tipo": "date"
+					},
+					{
+						"clave": "cliente",
+						"etiqueta": "Client name",
+						"tipo": "text"
+					},
+					{
+						"clave": "metodo",
+						"etiqueta": "Payment method",
+						"tipo": "text"
+					},
+					{
+						"clave": "total",
+						"etiqueta": "Total",
+						"tipo": "number"
+					},
+					{
+						"clave": "devuelto",
+						"etiqueta": "Refunded",
+						"tipo": "number"
+					},
+					{
+						"clave": "estado_fiscal",
+						"etiqueta": "Tax status",
+						"tipo": "text"
+					},
+					{
+						"clave": "vendedor",
+						"etiqueta": "Recorded by",
+						"tipo": "text"
+					}
+				]
+			},
+			{
+				"clave": "hay_mas",
+				"etiqueta": "More sales",
+				"tipo": "boolean"
+			}
+		],
+		"muestra": {
+			"periodo": "hoy",
+			"desde": "2026-09-14",
+			"hasta": "2026-09-14",
+			"zona_horaria": "America/Mexico_City",
+			"moneda": "MXN",
+			"corte": {
+				"total": 1210,
+				"ventas": 1,
+				"devuelto": 0,
+				"devoluciones": 0,
+				"neto": 1210,
+				"efectivo": 1210,
+				"redondeo": 0,
+				"por_metodo": [
+					{
+						"metodo": "efectivo",
+						"total": 1210,
+						"ventas": 1,
+						"devuelto": 0
+					}
+				]
+			},
+			"para_factura_global": 1,
+			"ventas": [
+				{
+					"id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+					"folio": "NV-0412",
+					"status": "paid",
+					"pagada_at": "2026-09-14T18:30:00.000Z",
+					"cliente": null,
+					"metodo": "efectivo",
+					"total": 1210,
+					"devuelto": 0,
+					"estado_fiscal": "para_global",
+					"vendedor": "Pepper Potts"
+				}
+			],
+			"hay_mas": false
+		}
+	},
+	{
+		"id": "GET /ventas/{id}",
+		"recurso": "sale",
+		"nombre": "Sale",
+		"tipo": "get",
+		"zapier": null,
+		"make": "getSale",
+		"n8n": {
+			"recurso": "sale",
+			"operacion": "get"
+		},
+		"etiqueta": "Get Sale",
+		"etiquetaMake": "Get a Sale",
+		"accionN8n": "Get a sale",
+		"descripcion": "Returns a Cord POS sale with its items, its payment and its tax status.",
+		"metodo": "GET",
+		"ruta": "/ventas/{id}",
+		"paginacion": null,
+		"unico": false,
+		"idEnRuta": {
+			"clave": "id",
+			"etiqueta": "Sale ID",
+			"ref": "sale"
+		},
+		"fijo": null,
+		"cabeceras": null,
+		"campos": [],
+		"luego": null,
+		"salida": [
+			{
+				"clave": "id",
+				"etiqueta": "Sale ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "folio",
+				"etiqueta": "Sale number",
+				"tipo": "text"
+			},
+			{
+				"clave": "status",
+				"etiqueta": "Status",
+				"tipo": "text"
+			},
+			{
+				"clave": "pagada_at",
+				"etiqueta": "Paid at",
+				"tipo": "date"
+			},
+			{
+				"clave": "cliente",
+				"etiqueta": "Client name",
+				"tipo": "text"
+			},
+			{
+				"clave": "cliente_id",
+				"etiqueta": "Client ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "metodo",
+				"etiqueta": "Payment method",
+				"tipo": "text"
+			},
+			{
+				"clave": "tarjeta",
+				"etiqueta": "Card type",
+				"tipo": "text"
+			},
+			{
+				"clave": "moneda",
+				"etiqueta": "Currency",
+				"tipo": "text"
+			},
+			{
+				"clave": "subtotal",
+				"etiqueta": "Subtotal",
+				"tipo": "number"
+			},
+			{
+				"clave": "impuestos",
+				"etiqueta": "Taxes",
+				"tipo": "number"
+			},
+			{
+				"clave": "descuento",
+				"etiqueta": "Discount",
+				"tipo": "number"
+			},
+			{
+				"clave": "total",
+				"etiqueta": "Total",
+				"tipo": "number"
+			},
+			{
+				"clave": "devuelto",
+				"etiqueta": "Refunded",
+				"tipo": "number"
+			},
+			{
+				"clave": "recibido",
+				"etiqueta": "Cash received",
+				"tipo": "number"
+			},
+			{
+				"clave": "cambio",
+				"etiqueta": "Change",
+				"tipo": "number"
+			},
+			{
+				"clave": "redondeo",
+				"etiqueta": "Cash rounding",
+				"tipo": "number"
+			},
+			{
+				"clave": "estado_fiscal",
+				"etiqueta": "Tax status",
+				"tipo": "text"
+			},
+			{
+				"clave": "vendedor",
+				"etiqueta": "Recorded by",
+				"tipo": "text"
+			},
+			{
+				"clave": "notas",
+				"etiqueta": "Notes",
+				"tipo": "text"
+			},
+			{
+				"clave": "language",
+				"etiqueta": "Receipt language",
+				"tipo": "text"
+			},
+			{
+				"clave": "sucursal_id",
+				"etiqueta": "Location ID",
+				"tipo": "text"
+			},
+			{
+				"clave": "items",
+				"etiqueta": "Items",
+				"tipo": "array",
+				"hijos": [
+					{
+						"clave": "descripcion",
+						"etiqueta": "Description",
+						"tipo": "text"
+					},
+					{
+						"clave": "variante",
+						"etiqueta": "Variant",
+						"tipo": "text"
+					},
+					{
+						"clave": "cantidad",
+						"etiqueta": "Quantity",
+						"tipo": "number"
+					},
+					{
+						"clave": "unidad",
+						"etiqueta": "Unit",
+						"tipo": "text"
+					},
+					{
+						"clave": "precio_unitario",
+						"etiqueta": "Unit price",
+						"tipo": "number"
+					},
+					{
+						"clave": "tax_rate",
+						"etiqueta": "Tax rate",
+						"tipo": "number"
+					}
+				]
+			}
+		],
+		"muestra": {
+			"id": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+			"folio": "NV-0412",
+			"status": "paid",
+			"pagada_at": "2026-09-14T18:30:00.000Z",
+			"cliente": null,
+			"cliente_id": null,
+			"metodo": "efectivo",
+			"tarjeta": null,
+			"moneda": "MXN",
+			"subtotal": 1043.1,
+			"impuestos": 166.9,
+			"descuento": 0,
+			"total": 1210,
+			"devuelto": 0,
+			"recibido": 1500,
+			"cambio": 290,
+			"redondeo": 0,
+			"estado_fiscal": "para_global",
+			"vendedor": "Pepper Potts",
+			"notas": null,
+			"language": "es",
+			"sucursal_id": null,
+			"items": [
+				{
+					"descripcion": "Implementation",
+					"variante": null,
+					"cantidad": 1,
+					"unidad": "service",
+					"precio_unitario": 1210,
+					"tax_rate": 0.16
+				}
+			]
 		}
 	},
 	{
@@ -1762,12 +3101,14 @@ export const ACCIONES: AccionGenerada[] = [
 		"metodo": "POST",
 		"ruta": "/workflows/{id}/invoke",
 		"paginacion": null,
+		"unico": false,
 		"idEnRuta": {
 			"clave": "id",
 			"etiqueta": "Workflow ID",
 			"ref": "workflow"
 		},
 		"fijo": null,
+		"cabeceras": null,
 		"campos": [
 			{
 				"clave": "objeto",

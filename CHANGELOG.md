@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.0
+
+- Sales: record a Cord POS sale, get a sale and search the sales of a period with their close-out, in version 2 of the Cord node.
+- Record a sale asks for a unique key, such as the ticket or order number in the other system. Cord receives it as the `Idempotency-Key` header, so a workflow that runs again returns the sale it already recorded.
+- Cord Trigger offers the event for a sale recorded in Cord POS (`sale.created`).
+- Products: get the stock of a product, in total and by location, and adjust it (received, shrinkage, count or transfer). Adjusting asks for a unique key, like recording a sale.
+- Create and update a product with its barcode and reorder point, start tracking its stock when you create it, and search products by barcode or only the ones to restock.
+- Locations: get the active locations of your business. Record a sale takes the location it was made at.
+
 ## 1.7.0
 
 - Cord node version 2 works with invoices: create a draft, get, search, issue, send and record a payment received outside Cord.

@@ -79,7 +79,11 @@ function campo(c: CampoGenerado): INodeProperties {
 	}
 }
 
+const enCabecera = (a: DeN8n, c: CampoGenerado) => Object.values(a.cabeceras ?? {}).includes(c.clave);
+
 function conEnvio(a: DeN8n, c: CampoGenerado): INodeProperties {
+	// A field that travels as a header, such as the unique key, is sent by the request of the operation.
+	if (enCabecera(a, c)) return campo(c);
 	const value = valorQueSeEnvia(c);
 	return {
 		...campo(c),
@@ -89,9 +93,17 @@ function conEnvio(a: DeN8n, c: CampoGenerado): INodeProperties {
 
 function routing(a: DeN8n): INodePropertyRouting {
 	const url = a.idEnRuta ? `=${a.ruta.replace(`{${a.idEnRuta.clave}}`, `{{$parameter.${idDe(a)}}}`)}` : a.ruta;
-	const request = { method: a.metodo as IHttpRequestMethods, url, ...(a.fijo ? { body: a.fijo as IDataObject } : {}) };
+	const headers = a.cabeceras
+		? Object.fromEntries(Object.entries(a.cabeceras).map(([nombre, clave]) => [nombre, `={{$parameter.${clave}}}`]))
+		: null;
+	const request = {
+		method: a.metodo as IHttpRequestMethods,
+		url,
+		...(headers ? { headers } : {}),
+		...(a.fijo ? { body: a.fijo as IDataObject } : {}),
+	};
 	const output = { postReceive: [{ type: 'rootProperty' as const, properties: { property: 'data' } }] };
-	if (a.tipo !== 'search') return { request, output };
+	if (a.tipo !== 'search' || a.unico) return { request, output };
 	const pagination =
 		a.paginacion === 'cursor'
 			? {
@@ -136,7 +148,7 @@ function propiedadesDe(a: DeN8n): INodeProperties[] {
 				},
 			]
 		: [];
-	const lista: INodeProperties[] = busqueda
+	const lista: INodeProperties[] = busqueda && !a.unico
 		? [
 				{
 					displayName: 'Return All',

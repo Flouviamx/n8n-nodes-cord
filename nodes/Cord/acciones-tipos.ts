@@ -36,8 +36,12 @@ export interface AccionGenerada {
 	metodo: string;
 	ruta: string;
 	paginacion: 'offset' | 'cursor' | null;
+	/** A search that returns one result (a period with its close-out) instead of a list. */
+	unico: boolean;
 	idEnRuta: { clave: string; etiqueta: string; ref: string | null } | null;
 	fijo: Record<string, string> | null;
+	/** The header each field that is not in the body goes in, such as the unique key as Idempotency-Key. */
+	cabeceras: Record<string, string> | null;
 	campos: CampoGenerado[];
 	luego: string | null;
 	salida: SalidaGenerada[] | null;

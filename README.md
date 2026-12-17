@@ -21,11 +21,13 @@ The node uses a **Cord API** credential with a secret API key.
   - Clients: create, update, get and search.
   - Quotes: create, get, search, send, resend, approve, reject and mark as paid, and draft the lines of a quote with AI from the text of an order.
   - Invoices: create a draft, get, search, issue, send and record a payment.
-  - Products: create, update, get and search.
+  - Products: create, update, get and search, also by barcode or only the ones to restock; get the stock of a product; and adjust it (received, shrinkage, count or transfer between locations) with a unique key, so a run that repeats does not record it twice.
+  - Locations: get the active locations of your business.
+  - Sales: record a Cord POS sale with a unique key, so a run that repeats does not record it twice; get a sale; and search the sales of a period with their close-out.
   - Tasks: create.
   - Workflows: run a published workflow with the "You run it" trigger on quotes or invoices.
 
-Invoices, products, workflows and the new quote operations are in version 2 of the node.
+Invoices, products, sales, workflows and the new quote operations are in version 2 of the node.
 
 The **Cord** node can also be used as a tool by AI agents in n8n.
 

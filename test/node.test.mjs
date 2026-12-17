@@ -45,7 +45,7 @@ test('every operation declares its request', () => {
     }
 });
 
-test('version 2 returns the object, and one item per search result', () => {
+test('version 2 returns the object, and one item per search result; the sales search returns one period', () => {
     const { description } = new Cord();
     assert.deepEqual(description.version, [1, 2]);
     assert.equal(description.defaultVersion, 2);
@@ -54,7 +54,8 @@ test('version 2 returns the object, and one item per search result', () => {
     for (const op of operations.filter((o) => o.displayOptions.show['@version'][0] === 2)) {
         for (const option of op.options) {
             assert.deepEqual(option.routing.output.postReceive, [{ type: 'rootProperty', properties: { property: 'data' } }], option.action);
-            assert.equal(Boolean(option.routing.operations?.pagination), option.value === 'search', option.action);
+            const unPeriodo = op.displayOptions.show.resource[0] === 'sale' && option.value === 'search';
+            assert.equal(Boolean(option.routing.operations?.pagination), option.value === 'search' && !unPeriodo, option.action);
         }
     }
     for (const op of operations.filter((o) => o.displayOptions.show['@version'][0] === 1)) {
@@ -116,13 +117,35 @@ test('during a secret rotation one matching signature is enough', () => {
 const opcionesDe = (description, resource, version) =>
     description.properties.find((p) => p.name === 'operation' && p.displayOptions.show.resource?.[0] === resource && p.displayOptions.show['@version'][0] === version)?.options ?? [];
 
-test('version 2 adds invoices, products and workflows; version 1 keeps its three resources', () => {
+test('version 2 adds invoices, locations, products, sales and workflows; version 1 keeps its three resources', () => {
     const { description } = new Cord();
     const recursos = (version) => description.properties.find((p) => p.name === 'resource' && p.displayOptions.show['@version'][0] === version).options.map((o) => o.value);
     assert.deepEqual(recursos(1), ['client', 'quote', 'task']);
-    assert.deepEqual(recursos(2), ['client', 'invoice', 'product', 'quote', 'task', 'workflow']);
+    assert.deepEqual(recursos(2), ['client', 'invoice', 'location', 'product', 'quote', 'sale', 'task', 'workflow']);
     assert.deepEqual(opcionesDe(description, 'quote', 1).map((o) => o.value), ['create', 'get', 'paid', 'search', 'send']);
     for (const value of ['draftLines', 'resend', 'approve', 'reject']) assert.ok(opcionesDe(description, 'quote', 2).some((o) => o.value === value), value);
+});
+
+test('adjusting stock sends the unique key as Idempotency-Key and the product in the URL', () => {
+    const { description } = new Cord();
+    const producto = Object.fromEntries(opcionesDe(description, 'product', 2).map((o) => [o.value, o.routing]));
+    assert.deepEqual(producto.adjustStock.request, {
+        method: 'POST', url: '=/productos/{{$parameter.productId}}/existencias', headers: { 'Idempotency-Key': '={{$parameter.idempotency_key}}' },
+    });
+    assert.equal(producto.getStock.request.method, 'GET');
+    const [lista] = opcionesDe(description, 'location', 2);
+    assert.deepEqual([lista.name, lista.value, lista.routing.request.url], ['Get Many', 'getMany', '/sucursales']);
+});
+
+test('recording a Cord POS sale sends the unique key as Idempotency-Key, not in the body', () => {
+    const { description } = new Cord();
+    const venta = Object.fromEntries(opcionesDe(description, 'sale', 2).map((o) => [o.value, o.routing]));
+    assert.deepEqual(venta.record.request, { method: 'POST', url: '/ventas', headers: { 'Idempotency-Key': '={{$parameter.idempotency_key}}' } });
+    const clave = description.properties.find((p) => p.name === 'idempotency_key' && p.displayOptions?.show?.resource?.[0] === 'sale');
+    assert.equal(clave.required, true);
+    assert.equal(clave.routing, undefined);
+    const busqueda = description.properties.filter((p) => p.displayOptions?.show?.resource?.[0] === 'sale' && p.displayOptions.show.operation?.[0] === 'search').map((p) => p.name);
+    assert.ok(!busqueda.includes('returnAll') && !busqueda.includes('limit'));
 });
 
 test('generated operations send what the API v1 expects', () => {
